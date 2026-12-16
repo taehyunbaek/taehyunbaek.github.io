@@ -51,7 +51,7 @@ h1,p{margin:0}ul{margin:0;padding:0;list-style:none}
   <div class="stage"><div class="sheet"><img id="page" src="" alt=""></div></div>
   <div class="nav"><button type="button" id="prev">← 이전 장</button><span class="k">← → 키로도 넘길 수 있습니다</span><button type="button" id="next">다음 장 →</button></div>
   <p class="note"><span id="ctx"></span></p>
-  <p class="note">이름과 금액은 모자이크로 가렸습니다.</p>
+  <p class="note" id="mz">이름과 금액은 모자이크로 가렸습니다.</p>
   <section class="others"><h2>다른 문서</h2><ul id="list"></ul></section>
 </main>
 <script>
@@ -82,7 +82,7 @@ holdScroll(toTop);
     hrga:{t:'26년 HR/GA 전략 보고서',n:11,c:'2025년 9월 · 팀원 초안 3편을 통합해 작성 · COO 피드백 반영'},
     onboard:{t:'온보딩 가이드',n:4,c:'2025년 9월 · 팀원과 공동 작성 · 17장 중 4장 공개'},
     wonron:{t:'조직문화 원론적 접근',n:16,c:'2025년 · 단독 작성 · 설문 설계 전 정리, 사람 이름은 지움'},
-    tomo:{t:'총동기 조사',n:2,c:'2024년 · 발란 · 동기 요소 구조표와 개인별 소견서 샘플(가상 이름)'},
+    tomo:{t:'총동기 조사',n:10,c:'2024년 · 발란 · 진단 도구 선택부터 결과, 시행 기준, 개인별 소견서 샘플(가상 이름)까지',nomz:1},
     cfp:{t:'CFP 별지 양식',n:3,c:'2025년 10월 · 단독 작성 · 서약서·자가진단표·다면피드백, 빈 양식만 공개'},
     kudos:{t:'칭찬 봇 운영 자료',n:4,ext:'jpg',c:'2026년 5월 · 기획·디자인 본인 · 전사 슬랙 배포'},
     portfolio:{t:'나라는 사람에 대해',n:24,ext:'jpg',base:'evidence/portfolio/',c:'2024년'}
@@ -101,7 +101,7 @@ holdScroll(toTop);
   function render(){
     var d=DOCS[cur],a=pages(cur),ix=a.indexOf(p);
     img.src=src(cur,p);img.alt=d.t+' '+p+'장';
-    title.textContent=d.t;pg.textContent=(ix+1)+' / '+a.length;document.title=d.t+' · 백태현';ctx.textContent=d.c||'';
+    title.textContent=d.t;pg.textContent=(ix+1)+' / '+a.length;document.title=d.t+' · 백태현';ctx.textContent=d.c||'';var mz=document.getElementById('mz');if(mz)mz.hidden=!!d.nomz;
     prev.disabled=ix<=0;next.disabled=ix>=a.length-1;
     list.innerHTML=order.map(function(k){return '<li><a href="#'+k+'"'+(k===cur?' class="on"':'')+'>'+DOCS[k].t+'<span>'+pages(k).length+'장</span></a></li>'}).join('');
     if(ix<a.length-1){var pre=new Image();pre.src=src(cur,a[ix+1])}
