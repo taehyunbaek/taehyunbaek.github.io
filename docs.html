@@ -81,11 +81,12 @@ holdScroll(toTop);
     compmodel:{t:'2026 역량모델',n:15,c:'2026년 v2.1 · 단독 작성 · 본부장 의견을 반영해 직군 7개로 세분화'},
     hrga:{t:'26년 HR/GA 전략 보고서',n:11,c:'2025년 9월 · 팀원 초안 3편을 통합해 작성 · COO 피드백 반영'},
     onboard:{t:'온보딩 가이드',n:4,c:'2025년 9월 · 팀원과 공동 작성 · 17장 중 4장 공개'},
+    wonron:{t:'조직문화 원론적 접근',n:16,c:'2025년 · 단독 작성 · 설문 설계 전 정리, 사람 이름은 지움'},
     cfp:{t:'CFP 별지 양식',n:3,c:'2025년 10월 · 단독 작성 · 서약서·자가진단표·다면피드백, 빈 양식만 공개'},
     kudos:{t:'칭찬 봇 운영 자료',n:4,ext:'jpg',c:'2026년 5월 · 기획·디자인 본인 · 전사 슬랙 배포'},
     portfolio:{t:'나라는 사람에 대해',n:24,ext:'jpg',base:'evidence/portfolio/',c:'2024년'}
   };
-  var order=['plan','guide','diag','compmodel','hrga','cfp','onboard','kudos','portfolio'];
+  var order=['plan','guide','diag','wonron','compmodel','hrga','cfp','onboard','kudos','portfolio'];
   // skip = 공개하지 않는 장. 주소의 번호는 원본 장 번호를 그대로 씀
   function pages(k){var d=DOCS[k],a=[];for(var i=1;i<=d.n;i++)if(!(d.skip&&d.skip.indexOf(i)>-1))a.push(i);return a}
   function near(k,n){var a=pages(k);for(var i=0;i<a.length;i++)if(a[i]>=n)return a[i];return a[a.length-1]}

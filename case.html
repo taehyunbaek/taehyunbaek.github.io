@@ -170,6 +170,14 @@
 .next b{font-size:clamp(20px,2.2vw,26px);font-weight:700;letter-spacing:-.035em;line-height:1.35;max-width:24em}
 .next:hover b{color:var(--blue)}
 .next .link{margin-top:8px;font-size:14.5px}
+.wr{display:flex;flex-direction:column;background:#fff;border-radius:14px;box-shadow:inset 0 0 0 1px var(--line-2);overflow:hidden}
+.wr a{display:grid;grid-template-columns:112px minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:14px 18px;color:inherit;text-decoration:none;border-top:1px solid var(--line)}
+.wr a:first-child{border-top:0}
+.wr a:hover{background:var(--bg-2)}
+.wr b{font-size:15px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+.wr span{font-size:13.5px;line-height:1.55;color:var(--ink-3)}
+.wr em{font-style:normal;font-size:12.5px;color:var(--ink-3);white-space:nowrap}
+@media (max-width:639px){.wr a{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}.wr span{grid-column:1/-1;grid-row:2}}
 </style>
 <link rel="stylesheet" href="assets/theme.css">
 </head>
@@ -353,6 +361,20 @@
   <section class="sec"><div class="wrap g">
     <h2 class="lab">어떻게</h2>
     <div class="body">
+      <p>설문을 만들기 전에 조직문화를 7개 주제로 나눠 원론부터 정리했습니다. 주제마다 지금 조직의 상태를 적고, 확인할 질문과 액션 아이템을 붙였습니다.</p>
+      <div class="panel">
+        <h4>조직문화 원론적 접근</h4>
+        <div class="wr">
+          <a href="docs.html#wonron-1"><b>평가·보상</b><span>개인평가의 부재, 상대평가의 오류, 평가의 본질, 원온원의 필요성</span><em>1장 →</em></a>
+          <a href="docs.html#wonron-4"><b>일하는 방식</b><span>암묵적 문화의 한계, R&amp;R, 복잡성, 성문화</span><em>4장 →</em></a>
+          <a href="docs.html#wonron-6"><b>심리적 안전감</b><span>불명확성, 취약성, 다양성, 심리적 거리</span><em>6장 →</em></a>
+          <a href="docs.html#wonron-8"><b>리더십</b><span>리더와 실무자 간 간극, Why의 소통, 리더의 심리적 안전감</span><em>8장 →</em></a>
+          <a href="docs.html#wonron-11"><b>온보딩</b><span>조직 차원 온보딩, 관계의 연결, 온보딩 라운지</span><em>11장 →</em></a>
+          <a href="docs.html#wonron-13"><b>동기부여</b><span>동기의 유형, 성장, 자율성, 몰입, 의미</span><em>13장 →</em></a>
+          <a href="docs.html#wonron-15"><b>소통</b><span>문서화, 타운홀, 투명성</span><em>15장 →</em></a>
+        </div>
+        <p class="cap">원문 16장 · 주제를 누르면 해당 장이 열립니다.</p>
+      </div>
       <p>주제를 나눠 설문을 3회 실시했습니다. 심리적 안전감과 동기, 리더십, 일하는 방식 순입니다. 대상은 79명, 응답률은 80%였습니다.</p>
       <div class="panel">
         <ol class="stepsx">
