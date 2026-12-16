@@ -881,12 +881,17 @@ function toTop(){if(scrollY!==0)scrollTo({top:0,left:0,behavior:'instant'})}
   }
   function fromHash(){return (location.hash||'').replace('#','')}
   show(fromHash());
-  holdScroll(toTop);
+  // back from the document viewer: return to where the reader was in this case
+  var K='pf_caseY',saved=null;try{saved=JSON.parse(sessionStorage.getItem(K)||'null');sessionStorage.removeItem(K)}catch(e){}
+  var nav='';try{nav=(performance.getEntriesByType('navigation')[0]||{}).type||''}catch(e){}
+  var fromDocs=nav==='back_forward'||/\/docs\.html/.test(document.referrer||'');
+  if(saved&&fromDocs&&saved.id===cur)holdScroll(function(){if(Math.abs(scrollY-saved.y)>2)scrollTo({top:saved.y,left:0,behavior:'instant'})});else holdScroll(toTop);
   addEventListener('hashchange',function(){show(fromHash());scrollTo({top:0,left:0,behavior:'instant'})});
 
   // links to the document viewer: come back to this case, not to the home page
   document.addEventListener('click',function(e){
     var a=e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href');
+    if(/^docs\.html/.test(h)&&cur)try{sessionStorage.setItem('pf_caseY',JSON.stringify({id:cur,y:Math.round(scrollY)}))}catch(x){}
     if(/^docs\.html/.test(h)&&cur)a.href=h.replace(/^docs\.html/,'docs.html?c='+cur);
     if(/^recruit_page\.html/.test(h)&&cur)a.href='recruit_page.html?c='+cur;
   });

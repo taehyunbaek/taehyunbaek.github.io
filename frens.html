@@ -268,7 +268,11 @@ function holdScroll(apply){
   tick();
   addEventListener('load',function(){if(stop)return;until=Math.max(until,performance.now()+800);tick()});
 }
-holdScroll(function(){if(scrollY!==0)scrollTo({top:0,left:0,behavior:'instant'})});
+var K='pf_frensY',saved=null;try{saved=sessionStorage.getItem(K);sessionStorage.removeItem(K)}catch(e){}
+var nav='';try{nav=(performance.getEntriesByType('navigation')[0]||{}).type||''}catch(e){}
+var fromDocs=nav==='back_forward'||/\/docs\.html/.test(document.referrer||'');
+if(saved!==null&&fromDocs){var sy=+saved;holdScroll(function(){if(Math.abs(scrollY-sy)>2)scrollTo({top:sy,left:0,behavior:'instant'})})}else holdScroll(function(){if(scrollY!==0)scrollTo({top:0,left:0,behavior:'instant'})});
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';if(/^docs\.html/.test(h)){try{sessionStorage.setItem(K,String(Math.round(scrollY)))}catch(x){}if(!/[?&]c=/.test(h))a.href=h.replace(/^docs\.html/,'docs.html?c=frens')}},true);
 (function(){
   var r=(location.search.match(/[?&]r=([a-z0-9-]+)/)||[])[1];
   if(r)document.getElementById('back').href='index.html#'+r;
