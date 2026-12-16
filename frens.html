@@ -268,11 +268,11 @@ function holdScroll(apply){
   tick();
   addEventListener('load',function(){if(stop)return;until=Math.max(until,performance.now()+800);tick()});
 }
-var K='pf_frensY',saved=null;try{saved=sessionStorage.getItem(K);sessionStorage.removeItem(K)}catch(e){}
-var nav='';try{nav=(performance.getEntriesByType('navigation')[0]||{}).type||''}catch(e){}
-var fromDocs=nav==='back_forward'||/\/docs\.html/.test(document.referrer||'');
-if(saved!==null&&fromDocs){var sy=+saved;holdScroll(function(){if(Math.abs(scrollY-sy)>2)scrollTo({top:sy,left:0,behavior:'instant'})})}else holdScroll(function(){if(scrollY!==0)scrollTo({top:0,left:0,behavior:'instant'})});
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';if(/^docs\.html/.test(h)){try{sessionStorage.setItem(K,String(Math.round(scrollY)))}catch(x){}if(!/[?&]c=/.test(h))a.href=h.replace(/^docs\.html/,'docs.html?c=frens')}},true);
+// return position travels in the URL (?y=): the artifact viewer keeps no storage or referrer between pages
+var Y=(location.search.match(/[?&]y=(\d+)/)||[])[1];
+if(Y){Y=+Y;holdScroll(function(){if(Math.abs(scrollY-Y)>2)scrollTo({top:Y,left:0,behavior:'instant'})});try{var u0=new URL(location.href);u0.searchParams.delete('y');history.replaceState(null,'',u0.href)}catch(e){}}
+else holdScroll(function(){if(scrollY!==0)scrollTo({top:0,left:0,behavior:'instant'})});
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';if(/^docs\.html/.test(h)){var y=Math.round(scrollY);try{var u=new URL(location.href);u.searchParams.set('y',y);history.replaceState(null,'',u.href)}catch(x){}a.href=h.replace(/^docs\.html(\?c=[a-z]+&y=\d+)?/,'docs.html?c=frens&y='+y)}},true);
 (function(){
   var r=(location.search.match(/[?&]r=([a-z0-9-]+)/)||[])[1];
   if(r)document.getElementById('back').href='index.html#'+r;

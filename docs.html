@@ -71,7 +71,7 @@ function toTop(){if(scrollY!==0)scrollTo({top:0,left:0,behavior:'instant'})}
 function pageTop(){scrollTo({top:0,left:0,behavior:'instant'})}
 holdScroll(toTop);
 // came from index.html?r=block: send the back link to that block
-(function(){var q=location.search,r=(q.match(/[?&]r=([a-z0-9-]+)/)||[])[1],c=(q.match(/[?&]c=([a-z0-9-]+)/)||[])[1],b=document.querySelector('.back');if(c){b.href=c==='frens'?'frens.html?r=rooms':'case.html#'+c;b.textContent=c==='frens'?'‹ HR FRENS':'‹ 사례'}else if(r)b.href='index.html#'+r})();
+(function(){var q=location.search,r=(q.match(/[?&]r=([a-z0-9-]+)/)||[])[1],c=(q.match(/[?&]c=([a-z0-9-]+)/)||[])[1],b=document.querySelector('.back');if(c){var y=(q.match(/[?&]y=(\d+)/)||[])[1];b.href=c==='frens'?'frens.html?r=rooms'+(y?'&y='+y:''):'case.html'+(y?'?y='+y:'')+'#'+c;b.textContent=c==='frens'?'‹ HR FRENS':'‹ 사례'}else if(r)b.href='index.html#'+r})();
 (function(){
   // c = when it was written, my part in it, where it was used — shown under the sheet
   var DOCS={
